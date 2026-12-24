@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #120E2E;
+  --surface: #1B1545;
+  --elevated: #241C57;
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #FFFFFF;
+  --muted: #B9B4D6;
+  --yellow: #FFD23F;
+  --green: #2EE59D;
+  --cyan: #22D3EE;
+  --violet: #A78BFA;
+  --pink: #FF5C8A;
+
+  /* RGB channels so Tailwind v3 opacity modifiers (/10, /15, /40, etc.) work */
+  --bg-rgb: 18 14 46;
+  --surface-rgb: 27 21 69;
+  --elevated-rgb: 36 28 87;
+  --text-rgb: 255 255 255;
+  --muted-rgb: 185 180 214;
+  --yellow-rgb: 255 210 63;
+  --green-rgb: 46 229 157;
+  --cyan-rgb: 34 211 238;
+  --violet-rgb: 167 139 250;
+  --pink-rgb: 255 92 138;
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+}
+
+.bg-cosmic-canvas {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(167, 139, 250, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 76% 86%, rgba(46, 229, 157, 0.06) 0%, transparent 42%);
+}
+
+/* Soft hairline dividers */
+.hairline-v {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border) 15%,
+    var(--border) 85%,
+    transparent 100%
+  );
+}
+
+.hairline-h {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--border) 15%,
+    var(--border) 85%,
+    transparent 100%
+  );
+}
+
+/* GPU-only conic gradient ring rotation */
+@keyframes conicSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.conic-ring {
+  background: conic-gradient(
+    from 0deg,
+    var(--cyan),
+    var(--green),
+    var(--yellow),
+    var(--pink),
+    var(--violet),
+    var(--cyan)
+  );
+  animation: conicSpin 8s linear infinite;
+  will-change: transform;
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(167, 139, 250, 0.28) 50%,
+    rgba(46, 229, 157, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerX 2s linear infinite;
+}
+
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 24px, 0) scale(0.96);
+  }
+}
+
+@keyframes orbDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, 20px, 0) scale(1.04);
+  }
+}
+
+.orb-drift-a {
+  animation: orbDriftA 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-drift-b {
+  animation: orbDriftB 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-drift-c {
+  animation: orbDriftC 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conic-ring,
+  .animate-ping,
+  .animate-pulse,
+  .shimmer-line,
+  .orb-drift-a,
+  .orb-drift-b,
+  .orb-drift-c {
+    animation: none !important;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140f36" />
+      <stop offset="100%" stop-color="#0b0820" />
+    </linearGradient>
+    <linearGradient id="docGrad" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#facc15" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="36" y1="12" x2="52" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="url(#docGrad)" stroke-width="2.5" />
+  <!-- Document silhouette -->
+  <path
+    d="M19 16C19 13.7909 20.7909 12 23 12H35L45 22V48C45 50.2091 43.2091 52 41 52H23C20.7909 52 19 50.2091 19 48V16Z"
+    fill="rgba(15, 23, 42, 0.75)"
+    stroke="url(#docGrad)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Folded corner -->
+  <path d="M35 12V20C35 21.1046 35.8954 22 37 22H45" stroke="url(#docGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Grounded citation lines -->
+  <path d="M25 30H39" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M25 37H39" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M25 44H33" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" />
+  <!-- AI Sparkle -->
+  <path
+    d="M47 10L48.6 14.4L53 16L48.6 17.6L47 22L45.4 17.6L41 16L45.4 14.4L47 10Z"
+    fill="url(#sparkGrad)"
+  />
+</svg>
