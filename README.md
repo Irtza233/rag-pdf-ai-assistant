@@ -1,5 +1,8 @@
 # DocuMind AI — Enterprise RAG & Citation Assistant
 
+**Live Frontend:** https://rag-pdf-ai-assistant.vercel.app
+**Backend Note:** FastAPI + ChromaDB + BYOK backend runs locally (no paid persistent cloud disk on free tier).
+
 Production-ready full-stack PDF Retrieval-Augmented Generation (RAG) workspace built with **FastAPI**, **ChromaDB**, **React**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
 
 ## Key Features
