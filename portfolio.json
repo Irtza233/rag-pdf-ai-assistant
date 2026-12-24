@@ -1,0 +1,7 @@
+﻿{
+  "title": "DocuMind AI",
+  "summary": "RAG PDF Q&A assistant with page citations, document scoping, and BYOK.",
+  "tags": ["React", "TypeScript", "FastAPI", "ChromaDB", "Gemini BYOK"],
+  "liveUrl": "https://rag-pdf-ai-assistant.vercel.app",
+  "featured": true
+}
